@@ -1,0 +1,494 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Postroom · Publishing workspace</title>
+<style>*{box-sizing:border-box} :root{--accent:#2761aa;--ink:#22242c;--muted:#70747f;--border:#e5e5e9;--tint:#eef7ff}
+body{margin:0;background:#f7f7f9;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr)}
+header{position:sticky;top:0;height:100vh;padding:30px 17px 22px;background:white;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:auto}
+.brand,button,.line,.row,h2,.chips,.profile,.note,.account{display:flex;align-items:center;gap:10px}
+.line,.chips,.row{flex-wrap:wrap}.row{justify-content:space-between}.brand{font-size:23px;letter-spacing:-1px;font-weight:750;margin:0 10px 38px}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border-radius:10px;border:1px solid #dedfe4;background:white}
+button,select,summary,.drop{cursor:pointer}button{font-weight:550;font-size:13px;padding:10px 15px;justify-content:center;gap:8px;transition:.16s}button:hover{background:#faf6f4;border-color:#acd9f6}button:disabled{opacity:.54;cursor:default}button:focus-visible,summary:focus-visible,.drop:focus-visible{outline:3px solid #2761aa}button.primary{color:white;background:#2761aa;border-color:#2761aa;box-shadow:0 2px 3px #a242141a}button.primary:hover{background:#2761aa}
+i{display:inline-flex;align-items:center;flex-shrink:0}i svg{width:18px;height:18px}
+nav button,.flat,.side button,.link{background:transparent;border:0}
+nav button{justify-content:flex-start;width:100%;font-size:14px;color:#616470;padding:12px 15px;gap:13px;margin-bottom:4px}nav button.on{background:var(--tint);color:#2761aa}nav button span{margin-left:auto;font-size:12px}
+.side{margin:24px 5px 30px;border-top:1px solid var(--border);padding-top:21px}.side strong{font-size:11px;color:#858894;letter-spacing:1.2px;text-transform:uppercase;margin-left:9px}.side button{padding:6px}.side .account{font-size:13px;font-weight:500;padding:10px 6px}.side .account:after,.status:before{content:"";border-radius:50%;width:7px;height:7px;background:#23ae79;flex:none;margin-left:auto}.foot{margin-top:auto;padding:17px 9px 0;border-top:1px solid var(--border);font-size:12px;color:#41755e}.foot small,.drop small,.profile small,.chip small,.account small{display:block}.foot small{margin-top:3px}
+main{width:100%;max-width:1320px;margin:0 auto;padding:32px clamp(22px,3.3vw,58px) 70px}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1.05px;font-weight:710}h2{font-size:16px;letter-spacing:-.35px;font-weight:650}h2 span{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--tint);border-radius:8px;color:#2761aa;font-size:13px}
+.heading{margin-bottom:26px}.grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(320px,1fr);gap:22px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.panel{min-width:0;background:white;border:1px solid var(--border);border-radius:17px;padding:21px 22px;box-shadow:0 2px 4px #1a192804}.panel>.row:first-child{margin-bottom:16px}
+small,.soft,.muted,.note{color:var(--muted);font-size:12px;font-weight:400}.soft,.providers p{font-size:13px}.link,a,u{color:#2761aa;text-decoration:none;font-weight:550}a:hover,u:hover{text-decoration:underline}.link,.flat{padding:4px 6px}.flat{color:#676a73}
+.icon{width:31px;height:31px;display:inline-grid;place-items:center;color:white;border-radius:10px;flex:none;font:700 19px Arial}.side .icon,.imports .icon,.tabs .icon{width:23px;height:23px;border-radius:7px;font-size:14px}.instagram{background:linear-gradient(40deg,#acd9f6,#ec255a,#9237d8)}.facebook{background:#1877f2}.youtube{background:#f21d28;font-size:13px}.side .youtube,.tabs .youtube{font-size:10px}.linkedin{background:#0a66c2}.twitter,.tiktok,.threads{background:#16161a}.icon svg{width:72%;height:72%}
+#channels{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr))}
+.chip{padding:12px 10px;text-align:left;gap:8px;justify-content:flex-start;position:relative;min-width:0}.chip b,.chip small,.side .account b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.chip>div,.account>div{min-width:0;overflow-wrap:anywhere}.chip b{font-size:13px;font-weight:600}.chip small{font-size:11px}.chip:after{content:"";border:1.4px solid #d3d5dd;width:13px;height:13px;border-radius:50%;margin-left:auto;flex:none;text-align:center;font-size:10px;line-height:13px}.chip.chosen{border-color:#2761aa;background:#eef7ff}.chip.chosen:after{content:"✓";background:var(--accent);border-color:var(--accent);color:white}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs:empty{display:none}.tabs button{padding:6px 10px;font-size:12px;color:#686a74}.tabs .on{color:#2761aa;background:#eef7ff;border-color:#acd9f6}
+label{display:block;font-size:13px;font-weight:550;margin:13px 0 6px}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;padding:11px 12px;outline:0;font-weight:400;font-size:14px}label input,label select{margin-top:6px}input:focus,select:focus,textarea:focus{border-color:#2761aa;box-shadow:0 0 0 3px #ff713916}textarea{resize:vertical;display:block;min-height:129px;line-height:1.6}input[type=checkbox]{accent-color:var(--accent)}::placeholder{color:#9396a1}#fields>.row label{margin-top:0}#fields>.row{margin-top:9px}#fields .muted,#callback{margin-top:14px;background:#f7f8fa;padding:12px;border-radius:9px;overflow-wrap:anywhere}#fields label{overflow-wrap:anywhere}#emojis{display:flex;flex-wrap:wrap;margin:0 0 10px}#emojis button{font-size:19px;border:0;padding:4px 7px}
+.drop{display:flex;align-items:center;justify-content:center;gap:15px;padding:25px 9px;margin:0;border:1.5px dashed #acd9f6;border-radius:12px;background:#eef7ff}.drop:hover,.over{background:#eef7ff}.drop b{font-weight:550}.drop small{margin-top:3px}.media:not(:empty){margin-top:16px}.tile{width:110px}.tile img,.tile video{width:100%;height:80px;object-fit:cover;border-radius:10px}.tile small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile button{display:inline-flex;padding:3px 10px;margin-right:3px}
+#which{width:auto;max-width:60%;font-size:12px;padding:7px}.post{border:1px solid var(--border);border-radius:13px;overflow:hidden;overflow-wrap:anywhere}.profile,.copy{padding:14px}.profile b{font-size:13px}.profile small{font-size:11px}.profile>i{margin-left:auto}.post img,.post video{width:100%;display:block;max-height:300px;object-fit:contain;background:#f3f4f5}.post a{display:block;padding:10px}.landscape{position:relative}.landscape svg{display:block;width:100%;max-height:225px;background:#acd9f6}.landscape span{position:absolute;bottom:10px;left:12px;font-size:11px;padding:3px 8px;background:#37294385;color:white;border-radius:6px}.copy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;max-height:180px;overflow:auto}.copy:empty{display:none}.placeholder{color:#777c85}.shortcuts{gap:6px;margin-top:10px}.shortcuts button{font-size:11px;padding:6px 8px;color:#595c68}.note{gap:7px;align-items:start;margin-top:15px}.note svg{width:15px}.muted,.error,.empty{padding:13px;border-radius:10px;background:#f6f7fa}.error,.failed,.check,.missed,.bad{color:#2761aa!important;background:#eef7ff!important}#notice,#warning{margin:10px 0 16px}.empty{padding:60px 20px;text-align:center;background:white;border:1px dashed #d6d7dd;color:#676b78}.empty h2,.empty button{margin:12px auto;justify-content:center;color:var(--ink)}.empty svg{width:32px;height:32px;color:var(--accent)}
+#summary button{width:100%;padding:9px 0;border:0;border-bottom:1px solid #eee;border-radius:0;font-size:12px;justify-content:space-between}#summary{margin-top:9px}.toolbar{margin-bottom:18px}.toolbar input[type=search]{flex:1;min-width:190px}.toolbar select{width:auto}.job{display:flex;gap:16px;margin-bottom:12px;align-items:start}.job img,.job video{width:86px;height:86px;object-fit:cover;border-radius:10px}.job>div{flex:1;min-width:0}.job .copy{padding:10px 0}.job .line{margin-top:10px}.job input{width:auto!important}.badge,.status{font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#e8f8ef;color:#19724d;border-radius:22px}.scheduled,.waiting,.sending{background:#eff2ff;color:#454597}.cancelled,.off{background:#f2f3f6;color:#6c707b}.account{padding:15px 0}.account+.account{border-top:1px solid var(--border)}.account .status,.account button{margin-left:auto}.account button{padding:6px 12px}.providers input{margin-bottom:6px}.providers button{margin-top:6px}.imports{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px}.imports button{padding:9px 6px;font-size:12px;justify-content:start}.providers details{margin-top:15px}summary{font-weight:600}summary+*{margin-top:12px}dialog{width:min(530px,94vw);border:0;border-radius:18px;padding:24px;color:var(--ink);box-shadow:0 20px 60px #1112}dialog::backdrop{background:#17192366;backdrop-filter:blur(3px)}dialog .line{justify-content:flex-end;margin-top:16px}#reviewList article{padding:16px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}#reviewList{margin:15px 0;max-height:54vh;overflow:auto}#reviewList .copy{padding:8px 0}
+[hidden]{display:none!important}
+@media(max-width:1180px){.shell{grid-template-columns:190px minmax(0,1fr)}header{padding:26px 10px}.grid{gap:15px}main{padding:24px 20px}.panel{padding:17px}#channels{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.chip{padding:9px 6px;gap:5px}.chip .icon{width:25px;height:25px}}
+@media(max-width:1000px){.shell{display:block}header{height:auto;position:relative;flex-direction:row;align-items:center;padding:13px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px}.brand{margin:0 auto 0 0;font-size:20px}.side,.foot{display:none}nav{display:flex}nav button{margin:0;width:auto;padding:10px;gap:6px;font-size:13px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:12px 14px}nav{width:100%;justify-content:space-between}nav button{padding:8px 4px;font-size:12px}nav svg{display:none}main{padding:20px 13px 100px}.heading{margin-bottom:16px}h1{font-size:24px}.job{flex-wrap:wrap}.job>div{flex-basis:80%}#actions{position:fixed;bottom:0;left:0;right:0;z-index:5;background:white;box-shadow:0 -3px 20px #1719230c;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}#actions button{flex:auto;padding:12px 6px}.stack{gap:13px}.panel{padding:16px}.drop{gap:6px}.drop svg{width:44px}.drop small{font-size:11px}.drop b{font-size:12px}}
+#openWriter{color:#713bb1;border-color:#e5d8f7;background:#f8f3ff;padding:6px 10px;font-size:12px}
+#openWriter:hover{background:#eee1ff}
+#writer{width:min(575px,95vw);max-height:92dvh}
+#writer textarea{min-height:85px}#writer #aiDescription{min-height:175px;line-height:1.55}
+#writer label:has(input[type=checkbox]){margin-bottom:3px}
+#writer summary{font-size:12px;color:#646572;overflow-wrap:anywhere}
+#writer details,#writerResult,#writerScope{margin-top:14px}
+#writerResult{padding-top:5px;border-top:1px solid var(--border)}
+#aiActions{position:sticky;bottom:-24px;background:white;padding:14px 0;margin-bottom:-12px}
+#writerError{white-space:pre-wrap}#titleHint{display:block}
+#preferences{max-width:690px}#preferences .line{flex-wrap:wrap}#preferences small,#tagGroups small,#serviceInfo{overflow-wrap:anywhere}
+#tagGroups small{display:block;margin:5px 0;color:#585f6a}#tagGroups label{margin-top:14px}
+@media(max-width:760px){nav{flex-wrap:wrap}nav button[data-page=preferences] span{display:none}}
+#openTemplates{padding:6px 10px;font-size:12px}
+#templates{max-height:92dvh}#templates .row input,#templates .row select{flex:1}
+.templateSave,.sample{background:#f6f6f9;border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+.templateSave label{margin-top:0}.templateSave small{display:block;margin-top:6px}
+#templateFeedback{color:#157550}#noTemplates{padding:18px 0 0}
+.sample{white-space:pre-wrap;max-height:22vh;overflow:auto}
+#scheduleMode{display:flex;padding:3px;border-radius:12px;background:#eaeaf0}
+#scheduleMode button{background:transparent;border:0;color:#60606b;padding:8px 16px}
+#scheduleMode [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #201b371c}
+#calendar{margin-bottom:16px}#calendar .line button{padding:7px 11px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#days button{position:relative;flex-direction:column;gap:5px;padding:12px 1px;color:#626472}
+#days strong{font-size:21px;color:var(--ink)}#days small{border-radius:14px;padding:2px 9px;background:#f1f2f5;color:#484957}
+#days [aria-current=date] strong{color:#2761aa}
+#days [aria-pressed=true]{background:#eef7ff;border-color:var(--accent)}
+#days [aria-pressed=true] small{background:#2761aa;color:white}
+#days .hasIssues:after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;background:#d22e44;border-radius:50%}
+@media(max-width:600px){#calendar{padding:12px 9px}#days{gap:3px}#days button{font-size:11px}#days strong{font-size:17px}#days .hasIssues:after{top:3px;right:3px}}
+#speechOptions{background:#f6f6f9;border-radius:12px;padding:1px 12px 12px;margin:10px 0}
+#speechState{display:block;margin-top:6px}#spokenText{padding:8px 0}
+#tagGroups small{overflow-wrap:anywhere}
+
+#studio .line{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+#studio .line>label{flex:1;min-width:min(145px,100%);margin:0}
+#studio .line>label:has([type=checkbox]){flex:none;min-width:0}
+#studio .panel,#outputs{margin:16px 0;overflow-wrap:anywhere}
+#studio .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+#studio .tiles .panel{margin:4px 0}
+#studio img,#studio video{display:block;width:100%;height:190px;object-fit:contain;background:#16252c;border-radius:12px}
+#studio summary{cursor:pointer;font-weight:650;padding:8px 0}
+#studio .metric{font-size:27px;display:block;margin:8px 0}
+#studio select,#studio input{max-width:100%}
+#studio .bar{height:10px;background:#14826f;border-radius:6px;margin:4px 0 12px}
+#studio .copy,#observations{white-space:pre-wrap;overflow-wrap:anywhere;max-height:none}
+#reviewStatus{font-weight:600;color:#8a421d}
+#studio .stats{overflow-x:auto}
+#studio table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}
+#studio td,#studio th{padding:12px 8px;border-bottom:1px solid #dae4e1}
+#studio .entry{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:20px}
+#studio .entry>*{min-width:0}
+#studio textarea{min-height:98px}
+@media(max-width:700px){#studio .entry{grid-template-columns:1fr}#studio button{white-space:normal}}
+#studio{--line:#e1e4eb;--accent:#2761aa}
+#studio #planSetup{gap:15px}
+#studio #planSetup .line,#studio #planSetup label{margin:0}
+#studio #bulkAccounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:9px}
+#studio #bulkAccounts label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--line);padding:12px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+#studio #bulkAccounts label:has(:checked){border-color:#2761aa;background:#eef7ff;color:#932c10}
+#bulkAccounts input{margin-left:auto;order:2;flex-shrink:0}
+#studio .intake{display:flex;align-items:center;gap:14px;padding:16px;background:#eef7ff;border:1px dashed #acd9f6;border-radius:15px}
+#studio #bulkDrop{flex:1;display:grid;gap:4px;background:none;border:0;text-align:left;padding:6px;justify-content:start;color:#2761aa}
+#studio #bulkDrop.dragging{background:#acd9f6}
+#sources:empty{display:none}
+#sources button{background:#f6f7fa;max-width:100%;overflow-wrap:anywhere;padding:6px 10px}
+#studio #projection{color:#575b68;font-size:13px}
+#studio #reviewBar{position:sticky;top:0;z-index:3;background:#f7f7f9f7;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+#reviewBar .row{gap:8px}#reviewBar h2{margin-right:auto}
+#entries article,#entries h3{scroll-margin-top:125px}
+#entries .problem{color:#2761aa}#entries article.invalid{border-color:#2761aa}
+#entries article.highlight{outline:3px solid #acd9f6}
+#entries .checkline{margin-top:12px}
+#studio #dateIndex{flex-wrap:nowrap;overflow:auto;gap:6px}
+#dateIndex button{white-space:nowrap;padding:7px 11px}
+#studio #writing label:first-child{flex:3}
+#studio #scope label{max-width:440px}
+#studio .tiles article:has(input:checked){border-color:#2761aa;background:#eef7ff}
+main .taskMessage,dialog .taskMessage{
+  display:block;grid-column:1/-1;flex:1 0 100%;min-width:0;max-width:100%;
+  margin:8px 0 4px;padding:8px 12px;border-radius:6px;overflow-wrap:anywhere;
+  background:#edf6ff;color:#21487a;font-size:13px;line-height:1.5;font-weight:500
+}
+main .taskMessage[data-kind=success]{background:#eaf7ef;color:#14633e}
+main .taskMessage[data-kind=error]{background:#fff1ef;color:#972820}
+.taskMessage a{margin-left:8px;text-decoration:underline;color:inherit}
+.taskMessage:empty{display:none}
+#studio .line:has(+ .taskMessage){margin-bottom:0}
+.stack > .taskMessage{margin-block:0}
+#studio .stack > .line + .taskMessage{margin-top:-5px}
+@media(max-width:1000px){nav{flex-wrap:wrap}header{flex-wrap:wrap}}
+@media(max-width:760px){#studio .intake{align-items:stretch;flex-direction:column}#studio #reviewBar{position:static}#studio #writing label:first-child{flex-basis:100%}#studio #planSetup .row>.line{width:100%}#studio .panel{padding:14px}#studio .line>label{min-width:120px}}
+#studio #planSetup{grid-template-columns:minmax(0,1fr)}
+#studio #planSetup .row{margin:0}
+@media(max-width:760px){
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+nav button{font-size:11px;padding:7px 2px;gap:0;letter-spacing:-.15px;min-width:0}
+nav button i,nav button span{display:none}
+#studio .line>label:has(#firstSlot){flex-basis:100%}
+#studio #bulkAccounts{grid-template-columns:minmax(0,1fr)}
+#studio #bulkAccounts label{min-width:0;padding:8px}
+#studio .intake{padding:10px;gap:6px}
+#studio #planSetup .line>button{flex:auto;padding:9px}
+#studio #writing label{flex-basis:100%}
+#studio #planSetup #writing{gap:9px}
+#studio #planSetup{gap:10px}
+#studio #reviewBar{position:sticky}
+#studio #reviewBar button{padding:7px;font-size:12px}
+#studio .entry{scroll-margin-top:155px}
+}
+</style><style>
+#flowOptions label,#growth details label{display:block;margin:12px 0}
+#flowOptions,#growth details,#community details,.flowCard{padding:14px;border:1px solid #dce2e6;border-radius:14px;background:#fafbfc;overflow-wrap:anywhere}
+#growth select,#growth input,#community textarea,#coverTargets select{max-width:100%;min-width:0}
+#growth .line>*{flex:1 1 135px;min-width:0}
+#days .dropHere{outline:3px solid #168779}
+.job[draggable=true]{cursor:grab}
+.flowPreview{white-space:pre-wrap;overflow-wrap:anywhere}
+.flowPreview img,.flowPreview video,#coverTargets img{display:block;max-width:100%;max-height:280px;margin:8px auto}
+nav{overflow-y:auto}
+@media(max-width:760px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav button{white-space:normal}}
+</style><style>
+:root{--accent:#2658a5;--ink:#191739;--muted:#596780;--border:#dce5ef;--tint:#e7f5ff}
+body{background:#f4f6fa;color:var(--ink)}
+header{border-right:1px solid #dce5ef}
+header .brand{color:#244e9f;letter-spacing:-.8px}
+.brand svg rect{fill:#2757a3}
+nav button{color:#211c43;font-weight:600}
+nav button:hover,button:hover{background:#e7f6ff;border-color:#6dc6f4}
+nav button.on,button.primary{background:#221b48;border-color:#221b48;color:white;border-radius:28px;box-shadow:none}
+nav button.on i,nav button.on span{color:#72d7ff}
+button.primary:hover,nav button.on:hover{background:#304d99;color:white}
+main .heading{position:relative;isolation:isolate;background:linear-gradient(112deg,#211941 14%,#353069 68%,#474192);border-radius:16px;overflow:hidden;padding:22px 26px;border-bottom:5px solid #40b4ec}
+.heading:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 42%,#ffffff0e 42.2%,transparent 72%)}
+.heading h1,.heading #actions .flat{color:white}
+.heading #actions .flat:hover{background:#ffffff26}
+.heading button{border-radius:30px}
+.heading button.primary{background:#a4e8ff;color:#151638;border-color:transparent}
+.heading button.primary:hover{background:white}
+.panel,.flowCard{border-color:#dde6ef;box-shadow:0 6px 22px #19244a08;border-radius:14px}
+h2,h3,summary{color:#234b92}
+.panel h2 span{background:#ddf5ff;color:#19458d}
+button,input,select,textarea{border-color:#ccd8e7}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{outline:2px solid #268dd5;outline-offset:2px}
+input,select,textarea{accent-color:#2854a3}
+.drop,#bulkDrop{background:#f2faff;border-color:#88bfe8;color:#244986}
+.drop:hover,#bulkDrop:hover{background:#def6ff}
+a,button.link{color:#145dad}
+#growth .panel:first-child,#connections .panel:first-child{background:linear-gradient(115deg,#fff,#e8fcfc)}
+#flowOptions{background:#fff9e8}
+#reviewBar{border-top:3px solid #45ace8}
+dialog::backdrop{background:#19143885}
+@media(max-width:760px){main .heading{padding:15px;gap:12px}.heading #actions{flex-wrap:wrap}.heading button{padding:9px 11px}nav button.on{border-radius:9px}}
+</style><style>
+#navToggle{display:none}
+main .heading{background:#fff;border:1px solid var(--border);border-top:4px solid #39abe4;border-radius:10px;padding:17px 22px}
+.heading:before{display:none}
+.heading h1{color:#22488d;letter-spacing:-.6px}
+.heading button.primary{background:#221b48;color:white}
+.heading button.primary:hover{background:#2d5096}
+.heading #actions .flat{color:#22488d}
+.heading #actions .flat:hover{background:#e7f5ff}
+main .panel{box-shadow:0 2px 5px #18224a05;border-radius:10px}
+nav button.on{border-radius:8px}
+@media(max-width:1000px){
+.shell header{justify-content:space-between;gap:0;padding:10px 16px}
+header .brand{margin:0}
+#navToggle{display:flex;min-height:44px;color:#211b48;border-radius:8px}
+#navToggle[aria-expanded=false]+nav{display:none}
+header #mainNav{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px;gap:4px}
+header #mainNav button{font-size:14px;padding:10px;min-height:44px;justify-content:flex-start;gap:8px;margin:0}
+header #mainNav button i{display:inline-flex}
+main .heading{padding:12px 16px}
+main input,main textarea,main select{font-size:16px}
+main button{min-height:40px}
+#actions button{min-height:44px}
+}
+@media(max-width:360px){header #mainNav button i{display:none}header #mainNav button{font-size:13px}}
+</style><style>
+main #studio .line:has(>label :is(input,select,textarea),>button),
+main :is(.line,.row):has(>label :is(select,input:not([type=checkbox],[type=radio]),textarea)){
+  align-items:flex-end;
+  row-gap:12px;
+}
+main :is(.line,.row)>label:has(>input:not([type=checkbox],[type=radio]),>select,>textarea){
+  margin-block:0;
+  min-width:0;
+}
+main :is(.line,.row)>label>:is(input:not([type=checkbox],[type=radio],[type=file]),select),
+main :is(.line,.row):has(>label :is(input,select,textarea))>button{
+  min-height:44px;
+  margin-block:0;
+  padding-block:9px;
+  line-height:24px;
+}
+#assetCount:empty{display:none}
+#studio #assetList article{
+  display:grid;
+  grid-template-rows:190px 1fr auto auto;
+  align-items:start;
+  gap:12px;
+  min-width:0;
+}
+#assetList article>:first-child{height:190px;width:100%;object-fit:contain;overflow-wrap:anywhere;overflow:auto}
+#assetList article>a:first-child{display:grid;place-items:center;background:#eff5fb;border-radius:10px;padding:12px}
+#assetList article>label{margin:0;overflow-wrap:anywhere}
+#assetList article>button{min-height:44px;align-self:end}
+@media(max-width:760px){
+  #studio .line:has(>label :is(input:not([type=checkbox]),select,textarea))>label:not(:has(input[type=checkbox])){flex:1 1 100%;max-width:100%}
+  #studio .line:has(>label :is(input,select,textarea))>button{flex:1 1 auto;max-width:100%}
+}
+</style><style>main #channels{margin-top:16px}main .line.shortcuts{margin-bottom:12px}.line:has(>#workspace){row-gap:12px}</style><style>
+#coverShelf{min-width:0}
+#coverShelf .row{margin:0 0 8px}
+#coverGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;max-height:365px;overflow:auto;padding:3px}
+#coverGrid button{display:block;min-width:0;text-align:left;padding:5px;border-radius:10px}
+#coverGrid button[aria-pressed=true]{border-color:#1854ae;box-shadow:0 0 0 1px #1854ae;background:#eef7ff;color:#174795}
+#studio #coverGrid img{height:auto;aspect-ratio:16/9;border-radius:6px}
+#coverGrid span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:6px 3px 2px}
+#coverTargets .chosenCover{display:block;width:112px;height:64px;object-fit:contain;background:#142032;border-radius:6px;margin-block:8px}
+@media(max-width:760px){#coverGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style></head><body>
+<div class="shell"><header>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#2761aa"/><path d="M6 15 30 6l-8 24-5-10L28 8 14 18z" fill="white"/><path d="m14 18 1 9 3-5 10-14z" fill="#acd9f6"/></svg>Postroom</div>
+<button id="navToggle" aria-expanded="false" aria-controls="mainNav"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.7"/></svg>Menu</button>
+<nav id="mainNav" aria-label="Workspace">
+<button data-page="compose" class="on"><i data-icon="pen"></i>Composer</button>
+<button data-page="queue"><i data-icon="calendar"></i>Schedule <span id="count"></span></button>
+<button data-page="studio" data-short="planner"><i data-icon="calendar"></i>Bulk planner</button>
+<button data-short="assets"><i data-icon="file"></i>Library</button>
+<button data-short="createTools"><i data-icon="pen"></i>AI studio</button>
+<button data-short="reports"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.5"><path d="M3 16V9M9 16V2M15 16V6"/></svg>Analytics</button><button data-page="drafts"><i data-icon="file"></i>Drafts <span id="draftCount"></span></button>
+<button data-page="connections"><i data-icon="users"></i>Accounts</button>
+<button data-short="growth"><i data-icon="calendar"></i>Growth &amp; rules</button><button data-short="community"><i data-icon="pen"></i>Inbox</button><button data-short="rescue"><i data-icon="clock"></i>Recovery</button><button data-short="monitor"><i data-icon="users"></i>Health</button><button data-page="preferences"><span aria-hidden="true" style="margin:0;font-size:17px">⚙</span>Settings</button></nav>
+<div class="side">
+<div class="row"><strong>Channels</strong><button data-page="connections" title="Manage accounts" aria-label="Manage accounts"><i data-icon="plus"></i></button></div>
+<div id="sideAccounts"></div>
+</div>
+<div class="foot"><b id="online">● Local workspace</b><small id="zone"></small></div>
+</header>
+<main><div class="heading row"><h1 id="heading">Create post</h1>
+<div class="line" id="actions"><button data-new="1" class="flat" title="New post" aria-label="New post"><i data-icon="plus"></i></button><button id="draft"><i data-icon="file"></i>Save draft</button><button class="primary" id="save">Review & schedule</button></div></div>
+
+<section id="compose" class="grid">
+<div class="stack">
+<div class="panel"><div class="row"><h2><span>1</span>Choose accounts</h2><button class="link" id="all">Select all</button></div>
+<div class="line"><label>Brand workspace<select id="workspace"><option value="">All brands</option></select></label><button id="insertTags">Use saved hashtags</button></div><div id="channels" class="chips"></div></div>
+<div class="panel"><div class="row"><h2><span>2</span>Write your post</h2><div class="line"><button id="scoreText" title="Send caption to your AI for scores and alternatives">AI score &amp; rewrite</button><button id="openTemplates">Templates</button><button id="openWriter">✦ Write with AI</button><button id="emoji" title="Insert emoji" aria-label="Insert emoji" class="flat"><i data-icon="smile"></i></button></div></div>
+<div id="emojis" hidden></div><div id="tabs" class="tabs"></div><div id="fields"></div>
+</div>
+<div class="panel"><div class="row"><h2><span>3</span>Add media</h2><div class="line"><button class="link" data-short="assets">From library</button><button id="coverShortcut">Thumbnail</button></div><small id="mediaCount">Shared across accounts</small></div>
+<label class="drop" id="drop" tabindex="0" role="button">
+<svg viewBox="0 0 70 56" width="62" height="52" aria-hidden="true"><g transform="rotate(-13 34 27)"><rect x="7" y="8" width="44" height="34" rx="6" fill="#acd9f6" stroke="#fff" stroke-width="2"/><path d="M10 36 23 20 43 39H10z" fill="#2761aa"/></g><g transform="rotate(8 38 29)"><rect x="18" y="13" width="44" height="34" rx="6" fill="#acd9f6" stroke="#fff" stroke-width="3"/><circle cx="48" cy="23" r="5" fill="#2761aa"/><path d="m20 38 12-11 12 11 6-5 10 9q0 4-5 4H26q-6 0-6-5z" fill="#2761aa"/></g></svg>
+<div><b id="uploadLabel">Drop files here or <u>browse</u></b><small>JPG, PNG, MP4 or PDF for LinkedIn</small></div>
+<input hidden multiple id="files" type="file" accept=".jpg,.jpeg,.png,.mp4,.pdf"></label>
+<button id="sharedCover" hidden>Use one library cover for compatible accounts</button><select id="allCover" hidden></select><div id="coverTargets" class="stack"></div><div id="media" class="chips media"></div><button id="splitFiles" hidden>Plan a separate post per file →</button></div>
+</div>
+<aside class="stack preview">
+<div class="panel"><div class="row"><h2>Post preview</h2><select id="which" aria-label="Preview account"></select><small id="example">Example layout</small></div><div id="preview" class="post"></div></div>
+<div class="panel"><div class="row"><h2><span>4</span>Publish time</h2><small id="timeZone"></small></div>
+<input type="datetime-local" aria-label="Default date and time" id="date">
+<div class="line shortcuts"><button data-time="60">In 1 hour</button><button data-time="evening">Tonight, 8 PM</button><button data-time="morning">Tomorrow, 9 AM</button></div>
+<div class="line"><button class="primary" id="postNow" aria-haspopup="dialog">Post now</button><button id="bestSlot">Best time per account</button></div><small id="slotNote"></small><div id="summary"></div>
+<p class="note"><i data-icon="clock"></i>Keep this Mac awake and Postroom running. Uploads start at the time you choose.</p></div>
+</aside></section>
+<section id="queue" hidden><div class="row toolbar">
+<div id="scheduleMode" role="group" aria-label="Schedule view"><button id="listView" aria-pressed="true">List</button><button id="weekView" aria-pressed="false">Week</button></div><input type="search" placeholder="Search captions or accounts" id="search" aria-label="Search posts"><select id="filter" aria-label="Filter schedule"><option value="all">All posts</option><option value="active">Upcoming & sending</option><option value="issues">Needs attention</option><option value="past">Past posts</option></select><button data-new="1" class="primary">＋ Create post</button></div><section class="panel" id="calendar" hidden aria-label="Weekly calendar">
+<div class="row"><h2 id="range"></h2><div class="line"><button id="earlier" aria-label="Previous week">←</button><button id="thisWeek">This week</button><button id="later" aria-label="Next week">→</button></div></div>
+<div id="days"></div><div class="row"><small id="weekSummary" aria-live="polite"></small><button class="link" id="wholeWeek" hidden>Show full week</button></div>
+</section><div id="jobs"></div></section>
+<section id="drafts" hidden><div class="row toolbar"><p class="soft">Saved in this browser on this Mac. Drafts never publish automatically.</p><button class="primary" data-new="1">＋ Create post</button></div><div id="draftList"></div></section>
+<section id="connections" hidden class="grid">
+<div class="panel"><div class="row"><h2>Your channels</h2><button id="reload"><i data-icon="refresh"></i>Refresh</button></div>
+<div id="accounts"></div></div>
+<div class="stack"><div class="panel providers"><div class="row"><h2>Composio</h2><span class="badge" id="cpState"></span></div>
+<p class="soft">Authorize accounts under Auth Configs in your <a href="https://platform.composio.dev/" target="_blank" rel="noopener">Composio project ↗</a>, then import them here. For X, choose Twitter.</p>
+<details id="cpDetails"><summary>Project API key</summary><input id="cpkey" aria-label="Project API key" autocomplete="new-password" type="password" placeholder="Paste new project key"><button data-setup="composio">Save key</button></details>
+<div class="imports"><button data-setup="instagram">Import Instagram</button><button data-setup="facebook">Import Facebook Pages</button><button data-setup="composio-linkedin">Import LinkedIn</button><button data-setup="composio-twitter">Import X</button></div></div>
+<div class="panel providers"><div class="row"><h2>Zernio</h2><span class="badge" id="zState"></span></div><a href="https://zernio.com/" target="_blank" rel="noopener">Manage accounts ↗</a>
+<label>API key<input id="zkey" type="password" autocomplete="new-password" placeholder="Leave blank to use saved key"></label><button data-setup="zernio">Save & sync Zernio</button></div>
+<details class="panel providers"><summary>Direct sign-in</summary><p class="soft">Register the displayed callback with your developer app first. If the provider requires a public HTTPS callback, use a supported Zernio connection instead. Save your current post before leaving for sign-in.</p>
+<label>Platform<select id="direct"><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option><option value="twitter">X</option><option value="tiktok">TikTok</option></select></label>
+<div class="muted" id="callback"></div>
+<label>Client ID or client key<input type="text" autocomplete="off" id="client"></label>
+<label>Client secret<input type="password" autocomplete="new-password" id="secret"></label>
+<button data-setup="direct" class="primary">Continue to sign in ↗</button>
+</details>
+</div></section>
+<section hidden id="preferences" class="stack">
+<div class="panel providers" id="artSettings">
+<div class="row"><h2>Image generation</h2><span class="badge" id="artActive">Setup needed</span></div>
+<p class="soft">Choose a default for every writer or override a specific writer. Text settings stay independent.</p>
+<label>Apply to<select id="artWriter"></select></label>
+<label>Image provider<select id="artProvider"></select></label>
+<div id="artDetails">
+<label><input type="checkbox" id="reuseArt"> Use this image service’s saved writer key</label>
+<label id="artKeyLabel">Image API key<input type="password" id="artKey" autocomplete="new-password"></label>
+<a id="artLink" target="_blank" rel="noopener noreferrer">Get an image key ↗</a>
+<label>Image model ID<input id="artModel" list="artModels" maxlength="150"></label><datalist id="artModels"></datalist>
+<div id="routerOptions" class="line"><button id="listArt">Load image models</button><label><input type="checkbox" id="artChat"> Use multimodal chat API</label></div>
+<small>One image key per service. Replacing it affects all profiles using that key.</small>
+</div>
+<div class="line"><button class="primary" id="saveArt" disabled>Save image settings</button><small id="artInfo" role="status"></small></div>
+</div>
+<div class="panel providers">
+<div class="row"><h2>AI writer</h2><span class="badge" id="activeService"></span></div>
+<p class="soft">Save a key for each service. Only the active service receives your writing requests.</p>
+<label>Provider<select id="aiProvider"></select></label>
+<div id="keyEntry"><label>API key<input id="aiKey" type="password" autocomplete="new-password"></label>
+<a id="keyLink" target="_blank" rel="noopener noreferrer">Get a key ↗</a></div>
+<label>Model IDs<input id="aiModel" list="suggestedModels" maxlength="760" autocomplete="off"></label>
+<datalist id="suggestedModels"></datalist>
+<div class="line"><button id="findModels">Load models</button><small id="modelState" role="status"></small></div>
+<p class="note">Choose a vision model for photos and video frames. Video analysis uses sampled frames and locally transcribed speech. Enter up to five model IDs separated by commas for fallback.</p>
+</div>
+<div class="panel providers"><h2>Live hashtags</h2>
+<label><input type="checkbox" id="useTrends"> Check trends when generating suggestions</label>
+<label>Audience country<select id="region"></select></label>
+<p class="soft">Google Trends provides regional search topics. X also checks Trends24. Direct YouTube accounts can check popular videos. Matching happens locally, with a 10-minute cache. Other platforms use regional matches and AI suggestions.</p>
+</div>
+<div class="line"><button class="primary" id="storeAI">Save settings</button><button data-page="compose">Back to composer</button></div>
+<p id="saveState" role="status"></p>
+</section>
+<section id="studio" hidden>
+<div class="line" id="scope"><label>Account<select id="scopeAccount"></select></label><label>Language<select id="language"></select></label></div>
+
+<div id="growth" hidden>
+<div class="stack">
+<section class="panel stack"><h2>Account playbook</h2>
+<div class="line"><label>Brand workspace<input id="brandName" placeholder="Personal"></label><label>Mention handle<input id="mentionName" placeholder="@username"></label><label>Follower goal<input type="number" min="0" id="goalNumber"></label></div>
+<div class="line"><label>Posts per day<input type="number" min="0" id="dayCap"></label><label>Minutes between posts<input type="number" min="0" id="minGap"></label></div>
+<small>Zero disables a rule. Applies to new schedules and moves in server local time. Workspaces group accounts on this device and share its library.</small>
+<label>Hashtag library<input id="savedTags" placeholder="#shorts #gaming"></label>
+<label><input type="checkbox" id="monitorAuto"> Sync inbox and mentions hourly while running</label>
+<label><input type="checkbox" id="recycleAuto"> Prepare a weekly evergreen draft for approval (sends older winning copy to your writer)</label><button id="winnerReview" hidden>Review weekly draft</button>
+<label><input type="checkbox" id="weeklyAuto"> Generate a weekly AI report using measured posts (sends captions and metrics to your writer)</label>
+<div class="line"><button class="primary" id="saveBook">Save settings</button><button id="evergreen">Refresh older winners</button></div>
+<small>Refresh rewrites up to three above-median posts over 30 days old and finds new times. Review before scheduling.</small></section>
+<section class="panel stack"><h2>Growth signals</h2><div id="signals"></div>
+<button id="weekNow">Generate 7-day AI report</button><div class="copy" id="weekReport"></div>
+<details><summary>Compare A/B variants</summary><p>Compare measured posts by engagement per view. This is an observational comparison.</p><div class="line"><select id="pairType"><option>hook</option><option>caption</option><option>thumbnail</option></select><label>A<select id="pairA"></select></label><label>B<select id="pairB"></select></label><button id="pairSave">Compare</button></div><div id="pairsList"></div></details>
+<details><summary>Competitor tracker</summary><p>Enter public counts. One snapshot per competitor per day.</p><div class="line"><label>Competitor<input id="rivalName"></label><label>Followers<input type="number" id="rivalTotal"></label><label>Views<input type="number" id="rivalViews"></label><button id="rivalSave">Log today</button></div><div id="rivalsList"></div></details>
+<details><summary>Find trends</summary><div class="line"><label>Country<select id="countryPick"></select></label><label>Niche keywords<input id="niche"></label><button id="discoverNow">Search trends</button></div><div id="topics"></div></details></section>
+</div></div>
+<div id="community" hidden><section class="panel stack"><div class="row"><h2>Unified inbox</h2><button id="syncInbox">Sync selected account</button></div>
+<small>Recent Instagram and Facebook comments via Composio, direct YouTube comments, and Composio X mentions where authorized. Sync checks the latest 10 posts. Add other conversations manually.</small>
+<div class="line"><select id="inFilter"><option value="">All workspace messages</option><option value="mention">Mentions</option><option value="comment">Comments</option></select><button id="reloadInbox">Refresh</button></div>
+<details><summary>Add a conversation</summary><input id="byUser" placeholder="Author"><textarea id="importText" placeholder="Paste a comment or mention"></textarea><select id="msgType"><option>comment</option><option>mention</option></select><button id="importMsg">Add to selected account</button></details>
+<div id="messages" class="stack"></div></section></div>
+<div id="rescue" hidden><section class="panel stack"><div class="row"><h2>Recovery queue</h2><button id="retryLoad">Refresh</button></div><small>Verify the destination first. Rebuild a draft to fix the issue and choose a new time.</small><div id="failedList"></div></section></div>
+<div id="planner"><button id="stopSeries" hidden>Stop after this request</button>
+<div class="panel stack" id="planSetup">
+<div class="row"><h2>Destinations</h2><button class="link" id="pickAll">Select all</button></div>
+<details id="flowOptions"><summary>Smart pipeline · folder &amp; automation</summary>
+<label>Import MP4 folder<input type="file" id="folderInput" webkitdirectory multiple></label>
+<label><input type="checkbox" id="smartTime"> Best hours across 30 days (overrides interval)</label>
+<label><input type="checkbox" id="compress"> Optimize video dimensions and compression</label>
+<label><input type="checkbox" id="learnHooks"> Send top measured hooks to writer as style examples</label><label><input type="checkbox" id="makeCover"> Generate AI covers for videos</label>
+<label><input type="checkbox" id="makeSlides"> Add carousel drafts for Instagram and LinkedIn</label>
+<small>Extra AI requests may cost money. Original files stay in your library. Covers for unsupported destinations are download-only.</small>
+<button id="pilot">Prepare month for review</button></details><div id="bulkAccounts" class="line"></div>
+<div class="intake"><label id="bulkDrop" class="drop" tabindex="0" role="button"><b>Drop files or browse</b><small>One post per file · MP4, JPG, PNG or PDF</small><input hidden type="file" multiple accept=".mp4,.jpg,.jpeg,.png,.pdf" id="bulkInput"></label><button data-short="assets">Choose from library</button></div>
+<div class="chips" id="sources"></div><div class="row"><h2>Timing</h2><div class="line"><button data-preset="days">Daily</button><button data-preset="work">Weekdays</button><button data-preset="weeks">Weekly</button></div></div>
+
+<div class="line"><label>First available time<input type="datetime-local" id="firstSlot"></label><label>Every<input type="number" id="interval" min="1" max="365" value="1"></label><label>Unit<select id="unit"><option>days</option><option>hours</option><option>weeks</option><option>months</option></select></label><label><input type="checkbox" id="weekdays"> Weekdays only</label></div>
+<div class="line" id="writing"><label>Optional context<input id="contextNotes" placeholder="What should viewers notice?"></label></div>
+<small>AI sends frames, local transcripts or selected documents and notes to your configured writer. One request per file and account. Review before scheduling.</small>
+<div class="row"><b id="projection" role="status"></b><div class="line"><button id="build" class="primary">Generate &amp; plan</button><button id="manualPlan">Plan without AI</button></div></div>
+<details><summary>Repeat a post from Composer</summary><div class="line"><label>Occurrences<input id="repeatCount" type="number" min="2" max="100" value="4"></label><button id="repeat">Use composer &amp; interval</button></div><small>Uses the accounts selected in Composer. Reuse is enabled for intentional repeats.</small></details>
+</div>
+<button id="restoreSeries" hidden>Restore last review</button><div id="bulkReview" hidden><div id="reviewBar"><div class="row"><h2>Review calendar</h2><button id="fixNext">Next issue</button><button id="discardPlan">Clear review</button><button id="approve" class="primary">Approve &amp; schedule</button></div>
+<p id="reviewStatus" role="status"></p></div><div id="dateIndex" class="line"></div><div id="entries"></div></div>
+</div>
+<div id="assets" hidden><div class="line"><label>Search files or folders<input id="findAsset" type="search"></label><button id="reloadAssets">Refresh</button><button id="allAssets">Select visible</button><span id="assetCount"></span><button id="useAssets">Attach to composer</button><button id="planAssets">Use for bulk</button></div><div id="assetList" class="tiles"></div></div>
+<div id="createTools" hidden>
+<div class="panel stack" id="coverPanel" tabindex="-1"><div class="row"><h2>Video thumbnail</h2><button data-page="preferences">Image settings</button></div>
+<label>Headline · optional<input id="coverTitle" maxlength="90" placeholder="Text on the cover"></label>
+<div class="line"><label>Library video<select id="videoSource"></select></label><button data-make="thumbnail">Use video frame</button><button data-make="subtitles">Burn subtitles</button></div>
+<div class="line"><button id="browseCovers" aria-expanded="false" aria-controls="coverSearch">Choose from Library</button><button id="uploadCover">Upload from Mac</button><button id="jumpArt">Design with AI ↓</button><input hidden id="manualCover" type="file" accept=".jpg,.jpeg,.png"></div>
+<div id="coverShelf">
+<div class="row"><b>Recent images</b><button id="returnToPost" class="link" hidden>View in Composer →</button></div>
+<label id="coverSearch" hidden>Search all images<input type="search" id="coverQuery" placeholder="File or folder name"></label>
+<small id="coverHint"></small>
+<div id="coverGrid"></div>
+<div id="coverResult" role="status" hidden></div>
+</div></div>
+
+<div class="panel stack">
+<details><summary>Account brand voice</summary><textarea id="voiceText" maxlength="1000" placeholder="Tone, audience, favourite phrases and words to avoid"></textarea><button id="saveVoice">Save voice</button></details>
+<h2>AI images &amp; writing</h2><label>Topic, caption or visual description<textarea id="idea" placeholder="What would you like to create?"></textarea></label>
+<div class="line"><label>Visual style<input id="artStyle" maxlength="200" list="artLooks" value="Editorial illustration"></label>
+<datalist id="artLooks"><option>Editorial illustration</option><option>Natural photography</option><option>Cinematic lighting</option><option>Minimal geometric background</option><option>Bold 3D illustration</option></datalist>
+<label>Image size<select id="artSize"><option value="wide">Landscape · 16:9</option><option value="vertical">Vertical · 9:16</option><option value="portrait">Portrait · 4:5</option><option value="square">Square · 1:1</option></select></label></div>
+<div class="line"><button data-make="ai_cover" class="primary">AI thumbnail</button><button data-make="image">Generate image</button></div>
+<small>AI thumbnails use your description and the headline above. Video frames stay local. Image requests may cost credits.</small>
+<div class="line"><button id="fromEditor">Copy composer text</button><button class="primary" data-make="variations">Score &amp; write 3 versions</button></div>
+<label><input type="checkbox" id="artSlides"> Illustrate carousel · 6 image requests plus writing</label><div class="line"><label>Carousel format<select id="slideType"><option value="images">Instagram · JPG slides</option><option value="pdf">LinkedIn · PDF</option></select></label><button data-make="carousel">Create carousel</button></div>
+<div class="line"><label>Content month<input id="ideaMonth" type="month"></label><button data-make="calendar">Plan full month</button></div>
+
+<small>Video processing runs locally. Other tools send your input to the configured AI. Scores are estimates.</small></div>
+<div id="outputs" class="stack"></div></div>
+<div id="reports" hidden>
+<div class="line"><button id="syncCounts">Sync latest 30 posts</button><button data-make="insights">Ask AI for insights &amp; ideas</button></div>
+<p class="muted">Sync checks supported Instagram and Facebook Composio connections and direct YouTube. Add missing figures manually. AI receives up to 30 measured posts with their copy and counts.</p>
+<label id="dailyBox" hidden><input type="checkbox" id="dailyCheck"> Sync counts daily while Postroom runs <small id="dailyState"></small></label><div id="observations" class="copy"></div>
+<div id="totals" class="tiles"></div>
+<details class="panel"><summary>Record cumulative counts</summary><form id="measurement" class="stack">
+<label>Post<select id="measuredPost"></select></label><label>Snapshot date<input name="day" id="measuredDay" type="date" required></label>
+<div class="line" id="counts"></div><button>Save snapshot</button></form></details>
+<div class="panel"><div class="line"><h2>Follower growth</h2><select aria-label="Group by" id="period"><option>Daily</option><option>Monthly</option></select></div><div id="growthChart"></div></div>
+<div id="ranking" class="panel"></div><div id="performance" class="panel"></div></div>
+<div id="monitor" hidden><div class="panel stack"><h2>Connection health</h2><div class="line"><button id="checkHealth">Check providers now</button><button id="notify">Enable desktop alerts</button></div>
+<small>Keep this page open for alerts. Local checks run every minute. Provider checks are on demand. Expiration dates depend on provider access.</small><div id="statuses"></div><div id="backupInfo"></div></div></div>
+</section>
+</main></div>
+<dialog id="templates" aria-labelledby="templateTitle">
+<div class="row"><h2 id="templateTitle">Post templates</h2><button id="closeTemplates" aria-label="Close templates">✕</button></div>
+<p class="soft" id="templateScope"></p>
+<div class="templateSave"><label for="templateName">Save current caption and hashtags</label>
+<div class="row"><input id="templateName" maxlength="70" placeholder="Name your template"><button id="saveTemplate">Save template</button></div>
+<small>Stored in this browser only. Media, accounts and times stay out of templates.</small>
+<small role="status" id="templateFeedback"></small></div>
+<div id="noTemplates" class="soft">No saved templates yet. Write a caption or hashtags in the composer, then save them here.</div>
+<div id="templateLibrary">
+<label for="templateMenu">Saved templates</label>
+<div class="row"><select id="templateMenu"></select><button id="removeTemplate" class="flat">Remove</button></div>
+<div id="row_caption"><label><input id="use_caption" type="checkbox"> Caption</label><div class="sample" id="sample_caption"></div></div>
+<div id="row_hashtags"><label><input id="use_hashtags" type="checkbox"> Hashtags</label><div class="sample" id="sample_hashtags"></div></div>
+<label><input type="checkbox" id="appendTemplate"> Append to existing text</label>
+<div class="line"><button id="applyTemplate" class="primary">Apply selected</button></div></div>
+<div id="templateError" class="error" role="alert" hidden></div>
+</dialog>
+<dialog id="writer" aria-labelledby="writerHeading">
+<div class="row"><h2 id="writerHeading">✦ Write with AI</h2><button id="closeWriter" aria-label="Close writer">✕</button></div>
+<p id="writerScope" class="soft"></p>
+<label>What happens in this post?<textarea id="brief" maxlength="8000" placeholder="Describe the moment, paste a transcript, or let AI analyze the media."></textarea></label>
+<label>Original creator or channel · optional<input id="creatorName" maxlength="100" placeholder="Used for tone and the creator hashtag"></label>
+<label id="mediaOpt"><input type="checkbox" id="useMedia"> <span id="mediaInfo"></span></label>
+<div id="speechOptions" hidden>
+<label><input type="checkbox" id="useSpeech" checked> Transcribe the full video locally</label>
+<button id="hearVideo">Preview transcript on this Mac</button>
+<small id="speechState" role="status"></small>
+<details id="spokenPreview" hidden><summary>Timestamped transcript</summary><div id="spokenText" class="sample"></div></details>
+</div>
+<label><input type="checkbox" id="checkLive"> <span id="liveLabel">Check live trends</span></label>
+<label><input type="checkbox" id="autoStyle" checked> Auto-format hooks and key phrases</label>
+<small>LinkedIn, Instagram and Facebook use styled Unicode letters. Turn this off for screen readers or plain letters. Paragraphs and bullets stay.</small>
+<p class="note" id="serviceInfo"></p>
+<button id="editService">AI settings</button>
+
+<div id="writerResult" hidden>
+<label id="variantRow">Edit suggestions for<select id="variant"></select></label>
+<p class="note">Switch destinations to review each version. Use selected applies the checked fields across all versions shown in this menu.</p>
+<label><input type="checkbox" id="pickTitle" checked> Title</label><input aria-label="Suggested title" id="aiTitle" maxlength="140">
+<small id="titleHint"></small>
+<label><input type="checkbox" id="pickCaption" checked> Description</label><textarea aria-label="Suggested description" id="aiDescription" maxlength="1800"></textarea>
+<label><input type="checkbox" id="pickTags" checked> Hashtags</label><label id="sharedTags">Suggested hashtags<input aria-label="Suggested hashtags" id="aiTags"></label>
+<div id="tagGroups"></div>
+<p class="note">Only matched tags have a live signal. Regional searches are topic matches, not platform rankings. Other tags are suggestions. Shared edits skip custom tags and destinations with different media. Open their tab to regenerate.</p>
+</div>
+<label>Language<select id="writerLang"></select></label><div id="writerError" class="error" role="alert" hidden></div><div class="line" id="aiActions"><button id="generate" class="primary">Generate suggestions</button><button class="primary" id="applyAI" hidden>Use selected</button></div>
+</dialog>
+
+<dialog id="review" aria-labelledby="reviewTitle"><div class="row"><h2 id="reviewTitle">Review schedule</h2><button data-close="1" aria-label="Close review">✕</button></div><div id="reviewList"></div><div id="warning" class="error" hidden></div><p id="reviewTiming" class="soft">Times are local. Posts more than 15 minutes late are held for review.</p><div class="line"><button data-close="1">Back to editing</button><button id="confirmPost" class="primary">Confirm schedule</button></div></dialog>
+<script src="/app.js"></script><script src="/studio.js"></script><script src="/workflow.js"></script></body></html>
